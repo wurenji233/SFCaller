@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "调试 PnP": {
+      "commandName": "Executable",
+      "executablePath": ".\\SFCaller.PnP.exe",
+      "commandLineArgs": "-epp $(TargetDir) >\"dbg.log\"",
+      "workingDirectory": "$(ClassIsland_DebugBinaryDirectory)"
+    }
+  }
+}

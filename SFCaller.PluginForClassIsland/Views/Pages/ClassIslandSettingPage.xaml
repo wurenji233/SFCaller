@@ -1,0 +1,34 @@
+﻿<ci:SettingsPageBase  x:Class="SFCaller.Views.Pages.ClassIslandSettingPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:ci="http://classisland.tech/schemas/xaml/core"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:SFCaller.Views.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="ClassIslandSettingPage">
+
+    <Grid>
+        <ScrollViewer>
+            <StackPanel MaxWidth="750">
+                <!-- 示例设置1 -->
+                <ci:SettingsCard IconGlyph="CogOutline"
+                             Header="示例设置1"
+                             Description="设置描述123123123123123"
+                             Margin="0 0 0 6">
+
+
+                </ci:SettingsCard>
+                <!-- 示例设置2 -->
+                <ci:SettingsCard IconGlyph="CogOutline"
+                           Header="示例设置2"
+                           Description="设置描述456456456456456"
+                           IsOn="{Binding Plugin.Settings.Settings2, Mode=TwoWay}"
+                           Margin="0 0 0 6" />
+                
+                
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</ci:SettingsPageBase>

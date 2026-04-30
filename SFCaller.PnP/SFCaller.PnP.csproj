@@ -1,0 +1,119 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net6.0-windows7.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<UseWPF>true</UseWPF>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<EnableDynamicLoading>True</EnableDynamicLoading>
+		<SupportedOSPlatformVersion>7.0</SupportedOSPlatformVersion>
+		<PlatformTarget>AnyCPU</PlatformTarget>
+		<Company></Company>
+		<Authors></Authors>
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+		<Platforms>AnyCPU;x64</Platforms>
+		<UserSecretsId>10c79673-f9cd-4cd9-a392-78ba287bdaee</UserSecretsId>
+		<BaseOutputPath>..\bin\SFCaller.PnP</BaseOutputPath>
+		<OutputType>WinExe</OutputType>
+		<UseWindowsForms>True</UseWindowsForms>
+		<StartupObject>SFCaller.PnP.Program</StartupObject>
+		<ApplicationIcon>Icon3.ico</ApplicationIcon>
+		<LangVersion>12.0</LangVersion>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+	  <DebugType>portable</DebugType>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+	  <DebugType>portable</DebugType>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+	  <DebugType>portable</DebugType>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+	  <DebugType>portable</DebugType>
+	</PropertyGroup>
+
+	<ItemGroup>
+	  <Compile Remove="Controls\NotificationProviders\**" />
+	  <EmbeddedResource Remove="Controls\NotificationProviders\**" />
+	  <None Remove="Controls\NotificationProviders\**" />
+	  <Page Remove="Controls\NotificationProviders\**" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Remove="Resource\Icon.ico" />
+		<None Remove="Resource\Icon.png" />
+		<None Remove="Resource\Main.png" />
+		<None Remove="Resource\Secondary.png" />
+		<None Remove="Resource\Shower.png" />
+	</ItemGroup>
+
+
+	<ItemGroup>
+	  <Content Include="Icon3.ico" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Resource Include="Resource\Icon.ico">
+			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</Resource>
+		<Resource Include="Resource\Icon.png">
+			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</Resource>
+		<Resource Include="Resource\Shower.png" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Resource Include="Resource\Main.png" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+		<PackageReference Include="iNKORE.UI.WPF.Modern" Version="0.10.2.1" />
+		<PackageReference Include="MaterialDesignThemes.Wpf" Version="1.0.1" />
+		<PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.6" />
+		<PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+		<PackageReference Include="System.Runtime" Version="4.3.1" />
+		<PackageReference Include="System.Speech" Version="8.0.0" />
+		<PackageReference Include="WPF-UI" Version="4.2.1" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Update="license.htm">
+		  <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="README.rtf">
+			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</None>
+		<None Update="Sounds\Dramatic.wav">
+		  <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Sounds\Hometown.wav">
+		  <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Sounds\Spring.wav">
+		  <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Sounds\Spring.wav">
+		  <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Sounds\Story.wav">
+		  <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+	</ItemGroup>
+
+	<ItemGroup>
+		<Resource Include="Resource\Secondary.png" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Compile Update="Views\Windows\FluentCallerGUI.xaml.cs">
+			<SubType>Code</SubType>
+		</Compile>
+	</ItemGroup>
+
+</Project>

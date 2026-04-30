@@ -1,0 +1,70 @@
+﻿<Window x:Class="SFCaller.PnP.Views.Windows.FluentSettingWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:ui="http://schemas.inkore.net/lib/ui/wpf/modern"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:SFCaller.PnP.Views.Pages"
+        mc:Ignorable="d"
+        xmlns:ikw="http://schemas.inkore.net/lib/ui/wpf"
+        Title="SFCaller PnP 设置" Height="800" Width="1000"
+        ui:WindowHelper.UseModernWindowStyle="True"
+        ui:WindowHelper.SystemBackdropType="Mica"
+        ui:TitleBar.Height="50" 
+        Topmost="True"
+        Icon="/SFCaller.PnP;component/Resource/Icon.ico">
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ui:ThemeResources/>
+                <ui:XamlControlsResources/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+    <Grid>
+        <ui:NavigationView
+            x:Name="rootNav"
+            IsTabStop="False"
+            IsPaneOpen="False"
+            PaneDisplayMode="Auto"
+            VerticalAlignment="Stretch"
+            HorizontalAlignment="Stretch"
+            Height="Auto"
+            IsBackButtonVisible="Collapsed"
+            Loaded="OnNavigationViewLoaded"
+            SelectionChanged="OnNavigationViewSelectionChanged">
+            <ui:NavigationView.MenuItems>
+                <ui:NavigationViewItem
+                    Content="随机设置"
+                    Tag="{x:Type local:RandomPage}">
+                    <ui:NavigationViewItem.Icon>
+                        <ui:FontIcon FontSize="16" Icon="{x:Static ui:FluentSystemIcons.People_16_Regular}"/>
+                    </ui:NavigationViewItem.Icon>
+                </ui:NavigationViewItem>
+                <ui:NavigationViewItem
+                    Content="音效设置"
+                    Tag="{x:Type local:SoundPage}">
+                    <ui:NavigationViewItem.Icon>
+                        <ui:FontIcon FontSize="16" Icon="{x:Static ui:FluentSystemIcons.SoundWaveCircle_20_Regular}"/>
+                    </ui:NavigationViewItem.Icon>
+                </ui:NavigationViewItem>
+                <ui:NavigationViewItem
+                    Content="档案设置"
+                    Tag="{x:Type local:ProfilePage}">
+                    <ui:NavigationViewItem.Icon>
+                        <ui:FontIcon FontSize="16" Icon="{x:Static ui:FluentSystemIcons.Document_16_Regular}"/>
+                    </ui:NavigationViewItem.Icon>
+                </ui:NavigationViewItem>
+                <ui:NavigationViewItem
+                    Content="关于"
+                    Tag="{x:Type local:AboutPage}">
+                    <ui:NavigationViewItem.Icon>
+                        <ui:FontIcon FontSize="16" Icon="{x:Static ui:FluentSystemIcons.Info_16_Regular}"/>
+                    </ui:NavigationViewItem.Icon>
+                </ui:NavigationViewItem>
+            </ui:NavigationView.MenuItems>
+            <ui:Frame x:Name="rootFrame" Margin="0,0,0,0" />
+        </ui:NavigationView>
+    </Grid>
+
+</Window>

@@ -1,0 +1,112 @@
+﻿<Window x:Class="SFCaller.PnP.Views.Windows.FluentCallerGUI"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:ui="http://schemas.inkore.net/lib/ui/wpf/modern"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        xmlns:ikw="http://schemas.inkore.net/lib/ui/wpf"
+        Height="380" Width="540"
+        ui:WindowHelper.UseModernWindowStyle="True"
+        ui:WindowHelper.SystemBackdropType="Mica"
+        ShowInTaskbar="False"
+        Topmost="True"
+        WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ui:ThemeResources/>
+                <ui:XamlControlsResources/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+    <Grid Margin="10,10,10,10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <ui:SettingsCard 
+            VerticalAlignment="Top"
+            Header="名单"
+            Description="设置当前使用的名单"
+            Width="500"
+            Grid.Row="0"
+            Margin="0,0,0,5">
+            <ui:SettingsCard.HeaderIcon>
+                <ui:FontIcon FontSize="32" Icon="{x:Static ui:FluentSystemIcons.PeopleList_32_Regular}"/>
+            </ui:SettingsCard.HeaderIcon>
+            <ComboBox 
+                x:Name="ListCombo"
+                ui:ControlHelper.PlaceholderText="选择名单"
+                VerticalAlignment="Center" Width="180" HorizontalAlignment="Center"
+                SelectionChanged="ListCombo_SelectionChanged"
+                PreviewMouseDown="ListCombo_PreviewMouseDown">
+            </ComboBox>
+        </ui:SettingsCard>
+        <ui:SettingsCard 
+                VerticalAlignment="Top"
+                Header="打开设置"
+                Description="进行全局更改"
+                Width="500"
+                Grid.Row="1"
+                Margin="0,0,0,5">
+            <ui:SettingsCard.HeaderIcon>
+                <ui:FontIcon FontSize="32" Icon="{x:Static ui:FluentSystemIcons.Settings_32_Regular}"/>
+            </ui:SettingsCard.HeaderIcon>
+            <Button
+                x:Name="Setting"
+                Width="100"
+                Click="Setting_Click" HorizontalAlignment="Center">
+                <ui:IconAndText Icon="{x:Static ui:FluentSystemIcons.Settings_16_Regular}" Content="设置"/>
+            </Button>
+        </ui:SettingsCard>
+        <ui:SettingsCard x:Name="NumberCard"
+            VerticalAlignment="Top"
+            Header="抽取人数"
+            Description="设置每次抽取的人数"
+            Width="500"
+            Grid.Row="2"
+            Margin="0,0,0,5" Click="NumberCard_Click">
+            <ui:SettingsCard.HeaderIcon>
+                <ui:FontIcon FontSize="32" Icon="{x:Static ui:FluentSystemIcons.PeopleTeam_32_Regular}"/>
+            </ui:SettingsCard.HeaderIcon>
+            <Grid Width="280">
+
+                <Button
+                    x:Name="Random"
+                    Content="点名"
+                    Style="{DynamicResource {x:Static ui:ThemeKeys.AccentButtonStyleKey}}"
+                    Width="100"
+                    Click="Random_Click"/>
+                <Slider x:Name="NumberSlider"
+                    Width="150"
+                    TickFrequency="1" 
+                    Minimum="1"
+                    Maximum="15"
+                    TickPlacement="Both" 
+                    IsSnapToTickEnabled="True" Margin="130,0,0,0"/>
+            </Grid>
+        </ui:SettingsCard>
+
+        <Button
+            x:Name="Submit"
+            Content="确定" 
+            Margin="30,50,0,0" 
+            Grid.Row="5" 
+            VerticalAlignment="Top"
+            Click="Submit_Click" Width="200"/>
+        <Button
+            x:Name="Quit"
+            Content="退出" 
+            Style="{DynamicResource {x:Static ui:ThemeKeys.AccentButtonStyleKey}}"
+            Margin="0,50,30,0" 
+            Grid.Row="5" 
+            VerticalAlignment="Top"
+            Click="Quit_Click" HorizontalAlignment="Right" Width="200"/>
+    </Grid>
+
+</Window>
